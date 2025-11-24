@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eContademy | Cursos, Diplomados y Consultoría</title>
+    
+    <!-- SEO Básico (Restaurado) -->
+    <meta name="description" content="Plataforma líder en formación ejecutiva. Cursos de Contabilidad, Tecnología y Diplomados con certificación universitaria.">
+    <meta name="keywords" content="cursos online, diplomados, contabilidad, excel, programación, lms">
+    
+    <!-- Librerías -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Swiper CSS para Sliders Profesionales -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(to right, #2563eb, #1d4ed8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-slider { height: 600px; }
+        .hero-slide { background-size: cover; background-position: center; }
+        /* Animaciones del LMS */
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- =========================================
+         VISTA PÚBLICA (WEB COMPLETA)
+         ========================================= -->
+    <div id="view-public" class="flex flex-col min-h-screen">
+        
+        <!-- NAVBAR SUPERIOR -->
+        <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                        <div class="bg-blue-600 text-white p-2 rounded-lg">
+                            <i data-lucide="book-open-check" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-extrabold text-2xl tracking-tight text-gray-900">eContademy</span>
+                    </div>
+
+                    <!-- Menú Desktop -->
+                    <div class="hidden lg:flex items-center gap-8">
+                        <a href="#inicio" class="text-sm font-medium hover:text-blue-600 transition">Inicio</a>
+                        <a href="#catalogo" class="text-sm font-medium hover:text-blue-600 transition">Cursos & Diplomados</a>
+                        <a href="#servicios" class="text-sm font-medium hover:text-blue-600 transition">Servicios</a>
+                        <a href="#blog" class="text-sm font-medium hover:text-blue-600 transition">Blog</a>
+                        
+                        <!-- Botón Carrito -->
+                        <button onclick="app.toggleCart()" class="relative p-2 hover:bg-gray-100 rounded-full transition">
+                            <i data-lucide="shopping-cart" class="w-5 h-5 text-gray-600"></i>
+                            <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                        </button>
+
+                        <!-- Botón Aula Virtual -->
+                        <button onclick="app.openLogin()" class="px-6 py-2.5 text-sm font-bold text-white bg-gray-900 rounded-full hover:bg-gray-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            Aula Virtual
+                        </button>
+                    </div>
+
+                    <!-- Menú Mobile -->
+                    <button class="lg:hidden p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t p-4 space-y-4 shadow-lg">
+                <a href="#catalogo" class="block font-medium">Cursos</a>
+                <a href="#servicios" class="block font-medium">Servicios</a>
+                <button onclick="app.openLogin()" class="w-full py-2 bg-blue-600 text-white rounded font-bold">Ingresar</button>
+            </div>
+        </nav>
+
+        <!-- HERO SLIDER (RESTAURADO) -->
+        <div id="inicio" class="swiper hero-slider relative group">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide hero-slide relative" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600')">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent flex items-center">
+                        <div class="max-w-7xl mx-auto px-6 w-full">
+                            <div class="max-w-2xl text-white animate-fade-in-up">
+                                <span class="bg-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Nuevo</span>
+                                <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">Especialízate en <br>Tecnología y Negocios</h1>
+                                <p class="text-xl text-gray-200 mb-8">Diplomados certificados para llevar tu carrera al siguiente nivel.</p>
+                                <a href="#catalogo" class="px-8 py-4 bg-white text-gray-900 rounded-lg font-bold hover:bg-gray-100 transition inline-flex items-center gap-2">
+                                    Ver Catálogo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide hero-slide relative" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600')">
+                    <div class="absolute inset-0 bg-black/60 flex items-center justify-center text-center">
+                        <div class="max-w-3xl px-6 text-white">
+                            <h1 class="text-5xl md:text-6xl font-extrabold mb-6">Consultoría Empresarial</h1>
+                            <p class="text-xl text-gray-200 mb-8">Soluciones a medida para transformar tu empresa.</p>
+                            <a href="#servicios" class="px-8 py-4 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition">
+                                Conocer Servicios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Controles Slider -->
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next text-white opacity-0 group-hover:opacity-100 transition"></div>
+            <div class="swiper-button-prev text-white opacity-0 group-hover:opacity-100 transition"></div>
+        </div>
+
+        <!-- SECCIÓN CATÁLOGO (INTEGRADO V3) -->
+        <section id="catalogo" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-4">Nuestra Oferta Académica</h2>
+                    <p class="text-xl text-gray-500 max-w-2xl mx-auto">Selecciona el programa que impulsará tu perfil profesional.</p>
+                </div>
+
+                <!-- Filtros Rápidos -->
+                <div class="flex justify-center gap-4 mb-12">
+                    <button class="px-6 py-2 bg-blue-600 text-white rounded-full font-bold shadow-lg">Todos</button>
+                    <button class="px-6 py-2 bg-white text-gray-600 rounded-full font-bold hover:bg-gray-100 shadow-sm border">Diplomados</button>
+                    <button class="px-6 py-2 bg-white text-gray-600 rounded-full font-bold hover:bg-gray-100 shadow-sm border">Cursos</button>
+                </div>
+
+                <!-- Grid Productos -->
+                <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Skeleton Loader -->
+                    <div class="bg-white rounded-2xl p-4 shadow h-96 animate-pulse"></div>
+                    <div class="bg-white rounded-2xl p-4 shadow h-96 animate-pulse"></div>
+                    <div class="bg-white rounded-2xl p-4 shadow h-96 animate-pulse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN SERVICIOS (RESTAURADO) -->
+        <section id="servicios" class="py-20 bg-white border-t">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">Servicios Corporativos</span>
+                        <h2 class="text-4xl font-extrabold mt-2 mb-6 text-gray-900">Soluciones Integrales para tu Empresa</h2>
+                        <p class="text-gray-500 text-lg mb-8 leading-relaxed">
+                            No solo formamos profesionales, también ayudamos a empresas a optimizar sus procesos contables y tecnológicos.
+                        </p>
+                        <div id="servicios-list" class="space-y-6">
+                            <!-- Se llena con JS -->
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800" class="rounded-2xl shadow-2xl relative z-10">
+                        <div class="absolute -bottom-6 -right-6 bg-blue-600 text-white p-8 rounded-2xl z-20 shadow-xl">
+                            <div class="text-4xl font-bold mb-1">+10</div>
+                            <div class="text-sm font-medium opacity-80">Años de experiencia</div>
+                        </div>
+                        <div class="absolute top-10 -left-10 w-32 h-32 bg-yellow-400 rounded-full opacity-20 blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN BLOG (RESTAURADO PARA SEO) -->
+        <section id="blog" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Blog & Recursos</h2>
+                        <p class="text-gray-500 mt-2">Últimas noticias y tutoriales.</p>
+                    </div>
+                    <a href="#" class="text-blue-600 font-bold hover:underline hidden md:block">Ver todos los artículos →</a>
+                </div>
+                <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Se llena con JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER COMPLETO -->
+        <footer class="bg-gray-900 text-white pt-20 pb-10">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="bg-blue-600 p-1.5 rounded">
+                            <i data-lucide="book-open" class="h-5 w-5"></i>
+                        </div>
+                        <span class="font-bold text-xl">eContademy</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Transformamos carreras a través de educación práctica y accesible. Certificaciones validadas por la industria.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Plataforma</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Cursos</a></li>
+                        <li><a href="#" class="hover:text-white transition">Diplomados</a></li>
+                        <li><a href="#" class="hover:text-white transition">Aula Virtual</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Empresa</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-white transition">Servicios</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Newsletter</h4>
+                    <p class="text-xs text-gray-400 mb-4">Recibe tips y descuentos exclusivos.</p>
+                    <form onsubmit="event.preventDefault(); app.newsletter(this)" class="flex gap-2">
+                        <input type="email" placeholder="Tu correo" class="bg-gray-800 border-none rounded-lg text-sm w-full px-3 py-2 focus:ring-1 focus:ring-blue-500 text-white">
+                        <button class="bg-blue-600 px-3 py-2 rounded-lg hover:bg-blue-700 transition">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                &copy; 2024 eContademy. Todos los derechos reservados.
+            </div>
+        </footer>
+
+    </div> <!-- FIN VISTA PÚBLICA -->
+
+
+    <!-- =========================================
+         VISTA PRIVADA: LMS DASHBOARD (NUEVO V3)
+         ========================================= -->
+    <div id="view-lms" class="hidden h-screen flex flex-col bg-white">
+        <!-- Header Alumno -->
+        <header class="h-16 border-b flex items-center justify-between px-6 bg-white z-20 shadow-sm shrink-0">
+            <div class="flex items-center gap-4">
+                <button onclick="app.toggleSidebar()" class="lg:hidden p-2 hover:bg-gray-100 rounded">
+                    <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+                </button>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg text-blue-900 leading-none">eContademy</span>
+                    <span class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Campus Virtual</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block leading-tight">
+                    <p class="text-sm font-bold text-gray-900" id="user-name">Estudiante</p>
+                    <p class="text-xs text-gray-500" id="user-rut">RUT</p>
+                </div>
+                <button onclick="app.logout()" class="p-2 text-gray-400 hover:text-red-600 transition rounded-full hover:bg-red-50" title="Cerrar Sesión">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden relative">
+            <!-- Sidebar Player -->
+            <aside id="lms-sidebar" class="w-80 bg-gray-50 border-r border-gray-200 flex flex-col absolute lg:relative z-10 h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-300 hidden">
+                <div class="p-4 border-b bg-white">
+                    <button onclick="app.loadDashboard()" class="text-xs font-bold text-blue-600 hover:underline mb-3 flex items-center gap-1">
+                        <i data-lucide="arrow-left" class="w-3 h-3"></i> Mis Cursos
+                    </button>
+                    <h2 id="sidebar-course-title" class="font-bold text-gray-800 leading-snug">Cargando curso...</h2>
+                </div>
+                <div id="sidebar-modules" class="flex-1 overflow-y-auto p-2 space-y-2"></div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto bg-gray-50/50 p-6 lg:p-10" id="lms-main">
+                <!-- Grid Mis Cursos -->
+                <div id="lms-home" class="max-w-6xl mx-auto">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Bienvenido de nuevo</h1>
+                    <p class="text-gray-500 mb-8">Continúa donde lo dejaste.</p>
+                    <div id="my-courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- Player Video -->
+                <div id="lms-player" class="hidden max-w-5xl mx-auto">
+                    <div class="aspect-video bg-black rounded-xl shadow-2xl overflow-hidden mb-6 relative group">
+                        <iframe id="video-frame" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border p-8">
+                        <h1 id="player-title" class="text-2xl font-bold text-gray-900 mb-4">Título de la clase</h1>
+                        <div class="prose max-w-none text-gray-600">
+                            <p>Selecciona una clase del menú lateral.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+    <!-- =========================================
+         MODALES (LOGIN & CHECKOUT)
+         ========================================= -->
+
+    <!-- Modal Login (RUT) -->
+    <div id="login-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('login-modal').classList.add('hidden')"></div>
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md relative z-10 p-8 transform transition-all scale-100">
+            <h3 class="text-2xl font-bold text-center mb-6">Acceso Estudiantes</h3>
+            <form onsubmit="event.preventDefault(); app.doLogin();">
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">RUT</label>
+                <input type="text" id="login-rut" class="w-full px-4 py-3 rounded-lg border border-gray-300 mb-4 font-mono focus:border-blue-500 outline-none" placeholder="12.345.678-9" oninput="app.formatRut(this)">
+                
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Contraseña</label>
+                <input type="password" id="login-pass" class="w-full px-4 py-3 rounded-lg border border-gray-300 mb-6 focus:border-blue-500 outline-none">
+                
+                <button type="submit" id="btn-login" class="w-full py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition">Ingresar</button>
+            </form>
+            <p class="text-center mt-4 text-sm text-gray-500 cursor-pointer hover:underline" onclick="app.recoverPass()">¿Olvidaste tu contraseña?</p>
+        </div>
+    </div>
+
+    <!-- Modal Carrito (Off-canvas) -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="app.toggleCart()"></div>
+        <div class="absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 translate-x-0">
+            <div class="p-6 border-b flex justify-between items-center bg-gray-50">
+                <h3 class="text-xl font-bold">Tu Carrito</h3>
+                <button onclick="app.toggleCart()"><i data-lucide="x" class="text-gray-500"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Items del carrito -->
+            </div>
+            <div class="p-6 border-t bg-gray-50">
+                <div class="flex justify-between text-xl font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total">$0</span>
+                </div>
+                <button onclick="app.checkout()" class="w-full py-4 bg-green-600 text-white rounded-xl font-bold hover:bg-green-700 shadow-lg transition">
+                    Pagar Ahora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APP (LÓGICA MERGEADA V3) -->
+    <script>
+        // ¡¡¡PEGA AQUÍ TU URL DE APPS SCRIPT!!!
+        const API_URL = "https://script.google.com/macros/s/AKfycbxRIOKIPS1itmyK1oJpFELaawU82YFtuZn_X5CzNltl9FzQfQ9jZgr4XMcm0tNKnh-LUw/exec";
+
+        const app = {
+            state: {
+                user: null,
+                catalog: [],
+                blog: [],
+                services: [],
+                cart: []
+            },
+
+            init: async () => {
+                // Iniciar Swiper
+                new Swiper('.hero-slider', {
+                    loop: true,
+                    autoplay: { delay: 5000 },
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                });
+                
+                lucide.createIcons();
+
+                // Cargar Sesión
+                const savedUser = localStorage.getItem('eContademy_User_V3');
+                if(savedUser) {
+                    app.state.user = JSON.parse(savedUser);
+                    app.showLMS();
+                } else {
+                    app.loadPublicData();
+                }
+
+                // Cargar Carrito
+                const savedCart = localStorage.getItem('eContademy_Cart');
+                if(savedCart) {
+                    app.state.cart = JSON.parse(savedCart);
+                    app.updateCartUI();
+                }
+            },
+
+            // --- DATA LOADING ---
+            loadPublicData: async () => {
+                try {
+                    const res = await fetch(`${API_URL}?type=home`);
+                    const data = await res.json();
+                    
+                    app.state.catalog = data.catalogo || [];
+                    app.state.blog = data.blog || [];
+                    app.state.services = data.servicios || [];
+                    
+                    app.renderCatalog();
+                    app.renderServices();
+                    app.renderBlog();
+                } catch(e) { console.error("Error data", e); }
+            },
+
+            // --- RENDERIZADORES ---
+            renderCatalog: () => {
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = app.state.catalog.map(p => `
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition flex flex-col h-full group">
+                        <div class="h-48 bg-gray-200 relative overflow-hidden">
+                            <img src="${p.imagen}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 text-[10px] font-bold uppercase bg-white/90 px-2 py-1 rounded shadow-sm">
+                                ${p.tipo}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="font-bold text-xl mb-2 text-gray-900">${p.titulo}</h3>
+                            <p class="text-sm text-gray-500 mb-4 line-clamp-2">${p.descripcion_corta || 'Descripción pendiente...'}</p>
+                            
+                            ${p.tipo === 'DIPLOMADO' ? 
+                                `<div class="bg-blue-50 text-blue-700 text-xs p-2 rounded mb-4 font-semibold">Incluye ${p.n_cursos || 1} Cursos Certificados</div>` : ''
+                            }
+
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t">
+                                <span class="font-bold text-xl">$${Number(p.precio_clp).toLocaleString('es-CL')}</span>
+                                <button onclick="app.addToCart('${p.id}')" class="bg-gray-900 text-white p-2 rounded-lg hover:bg-blue-600 transition">
+                                    <i data-lucide="plus" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            },
+
+            renderServices: () => {
+                document.getElementById('servicios-list').innerHTML = app.state.services.map(s => `
+                    <div class="flex gap-4 items-start p-4 hover:bg-gray-50 rounded-xl transition">
+                        <div class="bg-blue-100 p-3 rounded-lg text-blue-600 shrink-0">
+                            <i data-lucide="${s.icono || 'briefcase'}" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">${s.titulo}</h4>
+                            <p class="text-gray-500 text-sm mt-1">${s.descripcion}</p>
+                        </div>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            },
+
+            renderBlog: () => {
+                document.getElementById('blog-grid').innerHTML = app.state.blog.slice(0,3).map(b => `
+                    <article class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition">
+                        <img src="${b.imagen}" class="h-48 w-full object-cover">
+                        <div class="p-6">
+                            <div class="text-xs text-blue-600 font-bold mb-2">${b.tags || 'Noticias'}</div>
+                            <h3 class="font-bold text-lg mb-2 line-clamp-2 hover:text-blue-600 cursor-pointer">${b.titulo}</h3>
+                            <p class="text-sm text-gray-500 line-clamp-3">${b.contenido.substring(0,100)}...</p>
+                        </div>
+                    </article>
+                `).join('');
+            },
+
+            // --- CARRITO ---
+            toggleCart: () => document.getElementById('cart-modal').classList.toggle('hidden'),
+            
+            addToCart: (id) => {
+                const prod = app.state.catalog.find(p => String(p.id) === String(id));
+                if(prod) {
+                    app.state.cart.push(prod);
+                    app.updateCartUI();
+                    app.toggleCart();
+                }
+            },
+            
+            updateCartUI: () => {
+                localStorage.setItem('eContademy_Cart', JSON.stringify(app.state.cart));
+                document.getElementById('cart-count').innerText = app.state.cart.length;
+                document.getElementById('cart-count').classList.toggle('hidden', app.state.cart.length === 0);
+                
+                // Render Items
+                const total = app.state.cart.reduce((sum, item) => sum + Number(item.precio_clp), 0);
+                document.getElementById('cart-total').innerText = '$' + total.toLocaleString('es-CL');
+                
+                document.getElementById('cart-items').innerHTML = app.state.cart.map((item, idx) => `
+                    <div class="flex gap-3 items-center bg-gray-50 p-3 rounded-lg">
+                        <img src="${item.imagen}" class="w-16 h-16 object-cover rounded">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm line-clamp-1">${item.titulo}</h4>
+                            <div class="text-xs text-gray-500">$${Number(item.precio_clp).toLocaleString('es-CL')}</div>
+                        </div>
+                        <button onclick="app.removeFromCart(${idx})" class="text-red-500 hover:bg-red-50 p-1 rounded"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            },
+
+            removeFromCart: (idx) => {
+                app.state.cart.splice(idx, 1);
+                app.updateCartUI();
+            },
+
+            checkout: async () => {
+                // Simplificado para demo: Pedir datos básicos
+                const email = prompt("Ingresa tu email para el pedido:");
+                if(!email) return;
+
+                const orderData = {
+                    action: 'checkout',
+                    email: email,
+                    nombre: "Cliente Web", // Idealmente un formulario completo
+                    telefono: "",
+                    carrito: app.state.cart,
+                    total: app.state.cart.reduce((sum, item) => sum + Number(item.precio_clp), 0)
+                };
+
+                try {
+                    const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(orderData) });
+                    const json = await res.json();
+                    if(json.success) {
+                        alert(`Pedido Creado! ID: ${json.id_pedido}. Te contactaremos.`);
+                        app.state.cart = [];
+                        app.updateCartUI();
+                        app.toggleCart();
+                    }
+                } catch(e) { alert("Error procesando pedido"); }
+            },
+
+            // --- LMS / AUTH ---
+            formatRut: (input) => {
+                let rut = input.value.replace(/^0+|[^0-9kK]+/g, '').toUpperCase();
+                let result = rut;
+                if (rut.length > 1) {
+                    result = rut.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + '-' + rut.slice(-1);
+                }
+                input.value = result;
+            },
+
+            openLogin: () => document.getElementById('login-modal').classList.remove('hidden'),
+            
+            doLogin: async () => {
+                const rut = document.getElementById('login-rut').value;
+                const pass = document.getElementById('login-pass').value;
+                const btn = document.getElementById('btn-login');
+                
+                btn.innerText = "Verificando...";
+                
+                try {
+                    const res = await fetch(API_URL, { 
+                        method: 'POST', 
+                        body: JSON.stringify({ action: 'login', rut, password: pass }) 
+                    });
+                    const json = await res.json();
+                    
+                    if(json.success) {
+                        app.state.user = json.user;
+                        localStorage.setItem('eContademy_User_V3', JSON.stringify(json.user));
+                        document.getElementById('login-modal').classList.add('hidden');
+                        app.showLMS();
+                    } else {
+                        alert(json.message);
+                    }
+                } catch(e) { console.error(e); alert("Error de conexión"); }
+                btn.innerText = "Ingresar";
+            },
+
+            logout: () => {
+                localStorage.removeItem('eContademy_User_V3');
+                location.reload();
+            },
+
+            // --- LMS DASHBOARD LOGIC ---
+            showLMS: () => {
+                document.getElementById('view-public').classList.add('hidden');
+                document.getElementById('view-lms').classList.remove('hidden');
+                document.getElementById('user-name').innerText = app.state.user.nombre;
+                document.getElementById('user-rut').innerText = app.state.user.rut;
+                app.loadDashboard();
+            },
+
+            loadDashboard: async () => {
+                // UI Reset
+                document.getElementById('lms-sidebar').classList.add('hidden');
+                document.getElementById('lms-player').classList.add('hidden');
+                document.getElementById('lms-home').classList.remove('hidden');
+
+                const res = await fetch(`${API_URL}?type=dashboard&rut=${app.state.user.rut}`);
+                const data = await res.json();
+                
+                const grid = document.getElementById('my-courses-grid');
+                if(data.mis_productos.length === 0) {
+                    grid.innerHTML = `<div class="col-span-3 text-center py-10 text-gray-400">No tienes cursos activos. Compra uno en el catálogo.</div>`;
+                    return;
+                }
+
+                grid.innerHTML = data.mis_productos.map(p => `
+                    <div class="bg-white rounded-xl shadow border p-6 hover:shadow-lg transition">
+                        <div class="flex justify-between mb-4">
+                             <span class="text-xs font-bold ${p.tipo === 'DIPLOMADO' ? 'text-purple-600 bg-purple-50' : 'text-blue-600 bg-blue-50'} px-2 py-1 rounded">${p.tipo}</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-4">${p.titulo}</h3>
+                        
+                        ${p.tipo === 'DIPLOMADO' ? `
+                            <div class="space-y-2 mt-4 border-t pt-4">
+                                <p class="text-xs text-gray-500 font-bold uppercase">Malla Curricular</p>
+                                ${p.malla.map(c => `
+                                    <div onclick="app.loadCoursePlayer('${c.id}', '${c.titulo}')" class="flex items-center gap-2 p-2 hover:bg-gray-50 rounded cursor-pointer text-sm text-gray-700">
+                                        <i data-lucide="play-circle" class="w-4 h-4 text-gray-400"></i> ${c.titulo}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : `
+                            <button onclick="app.loadCoursePlayer('${p.id}', '${p.titulo}')" class="w-full bg-gray-900 text-white py-2 rounded font-bold text-sm">Continuar</button>
+                        `}
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            },
+
+            loadCoursePlayer: async (courseId, title) => {
+                document.getElementById('lms-home').classList.add('hidden');
+                document.getElementById('lms-player').classList.remove('hidden');
+                document.getElementById('lms-sidebar').classList.remove('hidden');
+                
+                document.getElementById('sidebar-course-title').innerText = title;
+                
+                const res = await fetch(`${API_URL}?type=course_content&rut=${app.state.user.rut}&course_id=${courseId}`);
+                const data = await res.json();
+                
+                const sidebar = document.getElementById('sidebar-modules');
+                sidebar.innerHTML = Object.keys(data.modulos).map((mod, i) => `
+                    <details class="group" ${i===0?'open':''}>
+                        <summary class="flex justify-between p-3 bg-white border-b cursor-pointer text-sm font-bold text-gray-700 hover:bg-gray-50">
+                            ${mod} <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </summary>
+                        <div class="bg-gray-50/50">
+                            ${data.modulos[mod].map(clase => `
+                                <div onclick="document.getElementById('video-frame').src='${clase.video_url}'; document.getElementById('player-title').innerText='${clase.titulo_clase}'" 
+                                     class="p-3 pl-6 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 cursor-pointer flex gap-2 items-center">
+                                     <i data-lucide="play" class="w-3 h-3"></i> ${clase.titulo_clase}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </details>
+                `).join('');
+                lucide.createIcons();
+            },
+            
+            toggleSidebar: () => document.getElementById('lms-sidebar').classList.toggle('-translate-x-full'),
+            newsletter: (form) => {
+                alert("¡Gracias por suscribirte!");
+                form.reset();
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', app.init);
+    </script>
+</body>
+</html>
